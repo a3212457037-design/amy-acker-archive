@@ -1,0 +1,12 @@
+"""Rebuild the current deployed archive overlay from a matching static release."""
+import subprocess,sys,json,re,os
+from pathlib import Path
+base=Path('orig')
+scripts=re.findall('src="(/assets/[^"]+js)"',(base/'index.html').read_text())
+assert scripts and all((base/k[1:]).is_file() for k in scripts)
+Path('home').write_text((base/'index.html').read_text())
+subprocess.run(['node','pack.cjs'],check=True)
+for cmd in [['build.py'],['test.py','snap'],['build.py'],['paginate.py'],['gen.py'],['audit.py'],['test.py','run'],['test.py','mobile'],['regression.py'],['retry.py'],['graph.py'],['search_tests.py'],['round2.py'],['finalcheck.py']]:
+ subprocess.run([sys.executable,*cmd],check=True)
+
+subprocess.run(['node','test_worker.cjs'],check=True)

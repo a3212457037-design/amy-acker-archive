@@ -1,0 +1,19 @@
+# A&J Archive 第三轮双语发布包 · 2027 年 1 月 1 日
+
+本包是基于站主原始静态导出的累计补丁，包含双语搜索、静态章节、目录和分页、阅读器、导航、首页、测试，以及 Cloudflare Pages 的 _worker.js。直接上传项目为 amy-acker-archive，生产分支 main。公开版 deployed.json 仅保存 2,266 个构建文件的校验值。完整的生产清单和回滚信息保存在站主的私有发布包中。
+
+## 更新流程
+
+1. 在独立目录保留一份原工程输出与当前发布目录。orig/ 是本次构建的必要输入，来自原始模板，不要用已经打补丁的 site/ 覆盖。以后如有新资料，把来自可信生成器的原始静态输出放入新副本的 orig/，确认中英文的模板、数据、llms.txt 均在。pack.cjs 会执行这些模板关联的本地数据脚本。
+2. 新增内容时保留已公开的章节编号、访谈 rid 和段落行号。核对 editorial.py 的网站日期与描述，资料整理日期从原始首页数据读取。新闻和访谈发布日期沿用原记录。个人资料和来源统计变化时应同步调整文案与验收断言。
+3. 需要 Python 3、blake3、Playwright、Chromium 和 Node.js。可用 CHROME_PATH 指向浏览器。新构建请在副本内清空 site/、batches/、snap/ 再运行 python recover.py。脚本先从两种语言的模板与数据重建页面，再使用 Chromium 预渲染和验证。test_worker.cjs 检查分页与旧域名逻辑。构建或验收失败先排查，避免混用旧缓存。
+4. 保留原始发布目录中的媒体、样式、数据、验证文本、robots、未公开索引的辅助页面和旧哈希资源。将 site/ 按相对路径合入该发布目录。把本包根部的 _worker.js 一起放入发布目录根部。只上传合并后的公开站点。不要单独上传 site/ 或整份压缩包。包里没有密钥和完整媒体库，核对生产文件时请另外使用完整的线上清单。此补丁未修改用户电脑上的原始生成器。
+5. 先预览，再核对线上版本与发布前一致后切换。上线后运行 python livecheck.py，验证多种页码和脚本的真实响应。页面地图只含原有 1670 个网址。本次两种语言共 584 个列表页码由实际前后页链接发现，无需另加到地图。过滤关键字、指定年份或字幕 ID 的状态仍在浏览器过滤。旧的 ?page=N 由 Worker 匹配本地预渲染目录，路径 /page/N/ 不直接作为规范地址。修改规则请编辑 worker-template.js，实际每栏页数由 paginate.py 生成到 _worker.js。
+6. 构建结果由 build.py、chunks.py、editorial.py、media_r2、visual_r2、search_patch、routing.js、lazy.js 和 search-load.js 共同生成。搜索采用已知完整片名优先、英文边界及中文子串，普通多词按同时出现检索。触控菜单、人物导航、双语切换、弱网和错误重试用例见 round2.py、search_tests.py、regression.py、retry.py、test.py。graph.py 和 audit.py 检查动态与静态链接。delta.py 只为已有发布清单计算差量，不能代替完整构建或发布。该脚本应在更新 deployed.json 前运行。
+
+
+## 第三轮更新
+
+预览和生产版本各核验了 2,715 个路径。重新构建请保留根目录 favicon.ico、favicon.svg、lean.py、catalog.js 和 filter-load.js。静态页面复用当前语种的正文，访谈详情、检索、视频、时间线、字幕等需要时加载完整资料。五组访谈简介与转写依据由 lean.py 维护。正文、地图和分页规则未改。若生成器更换栏目或访谈编号，须先核对五条 rid 和全文位置。
+
+图标的二进制上传数据位于 batches/icon.json，和文本批次分开，delta.py 在图标变化时另外输出。新一次打包前先清理旧的构建目录，保留 orig/。正式发布前完整资产清单需要与实际线上部署合并，核对所有哈希，再附上根目录 _worker.js。不可只传差量文件。使用 python finalcheck.py 可模拟首次进入访谈库时资源请求失败并重试。python livecheck.py 对照正式站，须在发布后运行。

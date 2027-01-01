@@ -1,0 +1,2 @@
+const fs=require('fs'),vm=require('vm'),s=fs.readFileSync('home','utf8'),src=[...s.matchAll(/src="(\/assets\/[^"]+js)"/g)].map(x=>x[1]).slice(0,-1).map(x=>fs.readFileSync('orig'+x,'utf8')).join('\n');
+const pack=vm.runInNewContext(src+'\nARCHIVE_PACK',{}, {timeout:5000});fs.writeFileSync('pack.json',JSON.stringify(pack));console.log(pack.shared.routes,pack.zh.routes,pack.zh.art.length,pack.zh.cards.length,Object.keys(pack.zh.art[0]),Object.keys(pack.shared));console.log(pack.zh.art.slice(0,2).map(x=>x.html.slice(0,290)))

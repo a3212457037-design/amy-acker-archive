@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amy.19761205.best/sitemap.xml

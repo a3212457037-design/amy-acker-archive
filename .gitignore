@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+/home
+/pack.json
+/site/
+/snap/
+/batches/
+/delta/
+/dist/
+*.zip
+*.log
+.env
+.env.*
+.dev.vars*
+.wrangler/
+.DS_Store

@@ -1,0 +1,11 @@
+/* Keep the original 4 × 2 video grid and line up the links below each row. */
+.watchdesk article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.watchdesk .pick-label{margin-top:.75rem;font-size:.85rem;line-height:1.4;letter-spacing:.035em;color:var(--ink2);font-variant-numeric:tabular-nums}
+.watchdesk .pick-label+h3{margin-top:.25rem}
+.watchdesk .meta{margin-top:auto;padding-top:.5rem;row-gap:.25rem}
+@media(max-width:500px){html[lang=en] .watchdesk .meta{flex-direction:column;align-items:flex-start}}
+/* Text and audio sources occupy the same frame as a video thumbnail. */
+.recent-cover{width:100%;max-width:490px;aspect-ratio:16/9;background:var(--wash);color:var(--ink2);display:grid;place-content:center;justify-items:center;gap:.65rem}
+.recent-cover svg{height:2rem;width:2rem;stroke-width:1.35}
+.recent-cover span{display:flex;align-items:center;gap:.8rem;font:600 1rem/1.4 var(--ser);letter-spacing:.06em}
+.recent-cover span::before,.recent-cover span::after{content:"";width:1.8rem;height:1px;background:var(--line)}
