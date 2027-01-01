@@ -31,5 +31,9 @@ def prepare(p,root,asset,rewrite,copyJS):
    s=rewrite((root/('en' if lang=='en' else '')/path[1:]/'index.html').read_text())
    info[path]=[html.unescape(re.search('<title>(.*?)</title>',s)[1]),html.unescape(re.search('<meta name="description" content="([^"]*)"',s)[1])]
   for key in titles:info['/'+key+'/']=[titles[key][lang=='en']+' · A&J Archive',descriptions[key][lang=='en']]
+  if lang=='en':
+   from edition_r10 import read
+   info.update(read('en-copy')['routeInfo'])
+   info['/search/'][1] = p[lang]['memo']['search'][1]
   output+='ARCHIVE_PACK.'+lang+'.art='+encode(meta)+';\nARCHIVE_PACK.'+lang+'.routeInfo='+encode(info)+';\n'
  return tags,asset('sections',output+copyJS,'js')

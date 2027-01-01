@@ -41,7 +41,8 @@
  #site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
  #site-nav a:nth-child(n+3){border-top:1px solid var(--line)}
 }
-@media(max-width:380px){
+/* Include the 15px desktop scroll gutter when testing narrow webviews. */
+@media(max-width:400px){
  html body .bar .top .brand small{display:none}
  html body .bar .top .tools{gap:1px}
  #menu-toggle:not([hidden]){margin:0}

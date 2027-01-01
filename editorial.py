@@ -14,7 +14,7 @@ def edit(p):
    old[meta[k][1]]=d
    meta[k]=[t,d]
   if en:
-   listing('documents','Archive index','Browse profiles, interviews, features and sources. The profiles include 186 sections on Amy Acker and 109 on James Carpinello.')
+   listing('documents','Archive Index','Browse profiles, interviews, features and sources. The profiles include 186 sections on Amy Acker and 109 on James Carpinello.')
    listing('search','Search the Archive','Search profiles, features, interviews and source indexes in English or Chinese. Separate keywords with spaces.')
    listing('home',meta['home'][0],'Explore 441 interviews and related entries for Amy Acker and 53 for James Carpinello, with bilingual profiles, convention panels and behind-the-scenes stories.')
    notes={'amy':'186 sections on Amy’s life and work, from her first stage roles to Fred, Illyria and Root.','james':'109 sections on James’s stage and screen work, interviews and producing career.','audio':'Browse recordings by date, with running times and links to the original interviews.'}

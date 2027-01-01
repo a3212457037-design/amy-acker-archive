@@ -21,9 +21,11 @@ def edit_cards(p):
     )[rid-443][lang=='en']
    c['fields']['整理依据' if lang=='zh' else 'Source note']='据整段访谈的自动转写整理。' if lang=='zh' else 'Based on an automated transcript of the full interview.'
 def make_scripts(p,root,dest,asset):
- for name in ('favicon.svg','favicon.ico'):shutil.copyfile(name,dest/name)
+ for name in ('favicon.svg','favicon.ico','favicon-96x96.png'):shutil.copyfile(name,dest/name)
  # Pack line positions without repeating the path and chapter slug 13,000 times.
  core=json.loads(next((root/'assets').glob('index.*.js')).read_text().split('=',1)[1].strip().rstrip(';'))
+ for key in ('memo', 'intros', 'home', 'recMeta'):
+  core['en'][key]=p['en'][key]
  ix=core['shared'].pop('ix'); groups={}
  for loc,slug in ix.items():
   path,n=loc.rsplit('#L',1);groups.setdefault((path,slug),[]).append(int(n))

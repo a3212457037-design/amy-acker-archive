@@ -16,8 +16,9 @@ def emit(rows):
  i+=1
 g=[];size=0
 for k,h in delta.items():
- if k=='/favicon.ico':
-  (out/'icon.json').write_bytes(Path('batches/icon.json').read_bytes()); continue
+ if k in ('/favicon.ico','/favicon-96x96.png'):
+  name='icon.json' if k.endswith('.ico') else 'png.json'
+  (out/name).write_bytes((Path('batches')/name).read_bytes()); continue
  f=Path('site'+k);data=f.read_bytes()
  if size+len(data)>1850000 or len(g)>=180:
   emit(g);g=[];size=0

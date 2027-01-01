@@ -47,7 +47,7 @@
 
 ## R8 双语档案源码与本地构建
 
-本仓库以 `orig/` 中的双语静态导出为输入，包含阅读器、页面生成脚本、R7 专访补丁（`assignment_x.py`）、R8 中文标题与文案清洗补丁（`copy_polish_r8.py`）、Cloudflare Pages 路由、图标和回归测试。R8 对应 2027 年 1 月 1 日发布的中文文案清洗版本。仓库不含站主电脑上的上游生成器、原始媒体库和站长验证文件。
+当前为 R10（2027 年 1 月 2 日）。以 `orig/` 中的双语导出为输入，依次应用 R7 专访补丁、R8 中文修订，以及从线上版本还原的 R9–R10 数据、阅读器和模板改动。中英文首页保留三种图标声明及源码题字。仓库不含站主电脑上的上游生成器、原始媒体库和站长验证文件。
 
 在干净的工作副本中使用 Python 3.12 和 Node.js 24，先创建并激活 Python 虚拟环境，再运行以下命令。
 
@@ -57,7 +57,7 @@ python -m playwright install chromium
 python recover.py
 ```
 
-已有 Chromium 时可以用环境变量 `CHROME_PATH` 指向可执行文件。构建会生成 `site/`、`snap/` 和 `batches/`，并在本地运行验收。可运行 `python delta.py` 将结果与 R7 的 2,272 个构建文件对比。
+已有 Chromium 时可以用环境变量 `CHROME_PATH` 指向可执行文件。构建会生成 `site/`、`snap/` 和 `batches/`，并在本地运行验收。可运行 `python delta.py` 将结果与 R10 的 2,273 个构建文件对比。
 
 发布时需把 `site/` 中的更新合并到完整的站点目录，并保留原站的图片、基础样式和旧资源。详细步骤见 [构建与发布说明](HOWTO.md)。推送本仓库不会自动发布到 Cloudflare Pages。
 

@@ -19,7 +19,7 @@ def pack():
     require(re.fullmatch(r"R[1-9][0-9]*", version), "Invalid version")
     manifest = json.loads(Path("batches/manifest.json").read_text())
     require(manifest == deployed["manifest"], "Build differs from deployed.json")
-    required = {"/index.html", "/en/index.html", "/sitemap.xml", "/favicon.ico"}
+    required = {"/index.html", "/en/index.html", "/sitemap.xml", "/favicon.ico", "/favicon-96x96.png"}
     require(required <= manifest.keys(), "Build manifest is incomplete")
     site = Path("site")
     files = {"/" + f.relative_to(site).as_posix(): f for f in site.rglob("*") if f.is_file()}

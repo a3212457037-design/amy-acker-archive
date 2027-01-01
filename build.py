@@ -13,13 +13,14 @@ from editorial import edit,editorial_reader
 from visual_r2 import visual_shell
 from media_r2 import patch_media
 from search_patch import patch_search
-from lean import edit_cards,make_scripts
-edit_cards(p)
+from lean import make_scripts
+import edition_r10 as edition
 core,full,lite=make_scripts(p,root,dest,asset)
 rewrite,copyJS=edit(p)
 for folder in ('','en'):
  (dest/folder).mkdir(exist_ok=True,parents=True)
- (dest/folder/'llms.txt').write_text(rewrite((root/folder/'llms.txt').read_text()))
+ llms=Path('r10/en-llms.txt') if folder else root/'llms.txt'
+ (dest/folder/'llms.txt').write_text(rewrite(llms.read_text()))
 articleTags,sections=prepare(p,root,asset,rewrite,copyJS)
 r=next((root/'assets').glob('reader.*.js')).read_text()
 def swap(a,b):
@@ -73,7 +74,7 @@ swap("return '<img class=", """return '<img '+(k==='amy'||k==='james'?'':'loadin
 en,zh=r.split('\n}else{\n(()=>{\n"use strict";')
 def reader(lang,body):
  boot=Path('startup.js').read_text().replace('__CATALOG__',json.dumps(full)).replace('__LITE__',json.dumps(lite[lang]))
- return asset('reader',boot.replace('__READER__',body),'js')
+ return asset('reader',edition.edit_reader(lang,boot.replace('__READER__',body)),'js')
 readers={'en':reader('en',en[en.index('(()=>{'):]),'zh':reader('zh','(()=>{\n"use strict";'+zh.rstrip()[:-1])}
 css=asset('layout', '\n'.join(Path(n).read_text() for n in ['extra.css','media_r2.css','visual_r2.css']),'css')
 print(readers,css)
@@ -140,7 +141,8 @@ for pre in ('','/en'):
   path=pre+('/' if k=='home' else '/'+k+'/');s=shell((root/path[1:]/'index.html').read_text(),pre)
   if k in ('amy','james'):
    s=re.sub(r'<h2>(\d+)[.] (.*?)</h2><article>',lambda m:'<h2>'+linked('/'+k+'/'+m[1]+'/',m[1]+'. '+html.unescape(m[2]))+'</h2><article>',s)
-  store(path,s)
+  s=edition.static_page(s,k,data,pre,fix)
+  store(path,edition.homepage(s) if k=="home" else s)
  template=(dest/pre.lstrip('/')/'watch-picks/index.html').read_text()
  for a in data['art']:
   who,n=a['p'],a['n']
@@ -151,9 +153,9 @@ for pre in ('','/en'):
  for x in data['cards']:
   rid=x['rid'];url=x['page'];target=x.get('readRoute') or x['route'];slug=p['shared']['ix'].get(target)
   article=linked(routes['read/'+slug]+'?at='+target.split('#')[-1],text('文中位置','Read passage')) if slug else ''
-  body='<div class="wrap credits item">'+linked('/all-interviews/',text('访谈库','Interviews'))+'<h1 class="big">'+escape(x['title'])+'</h1><p>'+escape(x['dateText'])+'</p><p class="leadCopy">'+escape(x['state'])+'</p>'+article
+  body='<div class="wrap credits item">'+linked('/all-interviews/',text('访谈库','Interviews'))+'<h1 class="big">'+escape(x['title'])+'</h1><div class="meta">'+escape(x['dateText'] or x['fields'][text('类型','Format')])+'</div><p class="leadCopy">'+escape(x['state'])+'</p>'+article
   if url.startswith(('https://','http://')):body+=' <a href="'+escape(url)+'">'+text('原始来源','Source')+'</a>'
-  body+='<dl>'+''.join('<dt>'+escape(k)+'</dt><dd>'+escape(v)+'</dd>' for k,v in x['fields'].items())+'</dl></div>'
+  body+='<dl>'+''.join('<dt>'+escape(k)+'</dt><dd>'+escape(v)+'</dd>' for k,v in x['fields'].items())+'</dl>'+edition.caption_links(data, rid, pre)+'</div>'
   fresh(f'/item/{rid}/',x['title'],x['state'][:175] or x['title'],body,'item')
  for name in new:
   page='/'+name+'/'

@@ -6,7 +6,7 @@ links=['/','/en/','/all-interviews/','/en/all-interviews/','/all-interviews/?pag
 links+=['/llms.txt','/en/llms.txt','/documents/','/en/documents/','/en/search/','/james/4/','/en/james/4/','/amy/','/en/amy/','/en/all-interviews/?page=42','/all-interviews/?page=42','/captions/?page=2','/en/captions/?page=33','/videos/?page=2','/en/chronology/?page=3','/interviews-angel/?page=3','/en/interviews-poi/?page=11','/library/?page=2']
 links+=re.findall(r'(?:src|href)="(/assets/[^"]+[.](?:js|css))"',Path('site/index.html').read_text())
 links+=sorted(set(re.findall(r'"bodyURL":"([^"]+)"',next(Path('site/assets').glob('sections.*.js')).read_text())))
-links += ['/favicon.ico','/favicon.svg']+[prefix+'/item/'+str(rid)+'/' for prefix in ('','/en') for rid in (231,233,284,443,444)]+['/assets/'+f.name for f in Path('site/assets').glob('*.js')]
+links += ['/favicon.ico','/favicon.svg','/favicon-96x96.png']+[prefix+'/item/'+str(rid)+'/' for prefix in ('','/en') for rid in (231,233,284,443,444)]+['/assets/'+f.name for f in Path('site/assets').glob('*.js')]
 links=list(dict.fromkeys(links))
 def read(path):
  uri=path.split('?')[0]

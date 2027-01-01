@@ -1,0 +1,160 @@
+{
+  "zh": [
+    [
+      " const v=V[x.vk],dest=targetOf(x),codes=[...new Set([...(x.fields['归属索引']||'').split('、').filter(Boolean),...(extraCaptionIds.get(x.rid)||[])])];\n",
+      " const v=V[x.vk],dest=targetOf(x),codes=captionGroups.get(x.rid)||[];\n"
+    ],
+    [
+      " <dl>${Object.entries(x.fields).filter(([k])=>k!=='归属索引').map(([k,t])=>`<dt>${k}</dt><dd>${clean(t)}</dd>`).join('')}</dl>\n ${codes.length?`<h2>字幕与说话人</h2><div class=\"tabs\">${codes.map((c,i)=>`<a href=\"#captions?id=${encodeURIComponent(c)}\">查看时间码${codes.length>1?' · 版本 '+(i+1):''}</a>`).join('')}</div>`:''}\n",
+      " <dl>${Object.entries(x.fields).map(([k,t])=>`<dt>${k}</dt><dd>${clean(t)}</dd>`).join('')}</dl>\n ${codes.length?`<h2>字幕与说话人</h2><div class=\"tabs\">${codes.map(c=>'<a href=\"#captions?id='+encodeURIComponent(c.id)+'\">'+clean(c.linkLabel)+'</a>').join('')}</div>`:''}\n"
+    ],
+    [
+      " return `<article class=\"cueBlock\"><div class=\"dim\">${c.kind==='caption'?'字幕':'语音转写'}　·　${spanCount} 个时间段${c.version?' · '+clean(c.version):''}</div><h3>${clean(c.name)}</h3>\n",
+      " return `<article class=\"cueBlock\" id=\"cue-${c.ordinal}\"><div class=\"dim\">${c.kind==='caption'?'字幕':'语音转写'}　·　${spanCount} 个时间段${c.version?' · '+clean(c.version):''}</div><h3>${clean(c.name)}</h3>\n"
+    ],
+    [
+      " <div class=\"tabs\">${url?outside('原始来源',url):''}${target?`<a href=\"${target}\">文中位置</a>`:''}${x?`<a href=\"#item/${x.rid}\">查看卡片</a>`:''}</div>\n",
+      " <div class=\"tabs\">${url?outside('原始来源',url):''}${target?`<a href=\"${target}\">文中位置</a>`:''}${x?`<a href=\"#item/${x.rid}\">查看卡片</a>`:''}</div>\n ${c.sourceNote?'<p class=\"dim source-note\">'+clean(c.sourceNote)+'</p>':''}\n"
+    ]
+  ],
+  "en": [
+    [
+      "const headline=(name,en,who='')=>`<div class=\"cover-mini\"><div><div class=\"en\">${en}</div><h1 class=\"big\">${name}</h1></div>${who?img(who,name):''}</div>`;\n",
+      "const headline=(name,en,who='')=>`<div class=\"cover-mini\"><div><h1 class=\"big\">${name}</h1></div>${who?img(who,name):''}</div>`;\n"
+    ],
+    [
+      " const list=Object.values(V).sort((a,b)=>vDate(b).localeCompare(vDate(a))||vTitle(a).localeCompare(vTitle(b),'zh-CN'));\n",
+      " const list=Object.values(V).sort((a,b)=>vDate(b).localeCompare(vDate(a))||vTitle(a).localeCompare(vTitle(b),'en'));\n"
+    ],
+    [
+      "const cap=(zh,en,label,href)=>`<div class=\"cap\"><h2>${zh} <span class=\"en\">${en}</span></h2><a class=\"quiet\" href=\"#${href}\">${label}</a></div>`;\n",
+      "const cap=(zh,en,label,href)=>`<div class=\"cap\"><h2>${zh}</h2><a class=\"quiet\" href=\"#${href}\">${label}</a></div>`;\n"
+    ],
+    [
+      " m.innerHTML=`<div class=\"wrap\">${headline(person(k),'Profiles',k)}\n",
+      " m.innerHTML=`<div class=\"wrap\">${headline(clean(D.memo[k][0]),'Profiles',k)}\n"
+    ],
+    [
+      " $('.side').innerHTML=`<details ${innerWidth>740?'open':''}><summary>${local.length?'On this page':'Related sections'}</summary>${subs}${rel&&subs?'<h3>Related sections</h3>':''}${rel}<h3>Keep reading</h3><a href=\"#contents\">Archive index</a><a href=\"#journal\">Editor’s picks</a><a href=\"#library${names[k]?'?p='+k:''}\">Interviews</a></details>`;\n",
+      " $('.side').innerHTML=`<details ${innerWidth>740?'open':''}><summary>${local.length?'On this page':'Related sections'}</summary>${subs}${rel&&subs?'<h3>Related sections</h3>':''}${rel}<h3>Keep reading</h3><a href=\"#contents\">Archive Index</a><a href=\"#journal\">Editor’s picks</a><a href=\"#library${names[k]?'?p='+k:''}\">Interviews</a></details>`;\n"
+    ],
+    [
+      "const groupRows=(n)=>`<section class=\"block\">${cap(groups[n][0],'','Archive index','contents')}<div class=\"lists\">${groups[n][1].map(linkBlock).join('')}</div></section>`;\n",
+      "const groupRows=(n)=>`<section class=\"block\">${cap(groups[n][0],'','Archive Index','contents')}<div class=\"lists\">${groups[n][1].map(linkBlock).join('')}</div></section>`;\n"
+    ],
+    [
+      " document.title='Archive index · A&J Archive';\n m.innerHTML=`<div class=\"wrap\">${headline('Archive index','Contents')}${intro('documents')}${groups.map(([t,items])=>`<section class=\"block\"><div class=\"cap\"><h2>${t}</h2><span class=\"en\">${items.length}</span></div><div class=\"lists\">${items.map(linkBlock).join('')}</div></section>`).join('')}</div>`\n",
+      " document.title='Archive Index · A&J Archive';\n m.innerHTML=`<div class=\"wrap\">${headline(clean(label('documents')))}${intro('documents')}${groups.map(([t,items])=>`<section class=\"block\"><div class=\"cap\"><h2>${t}</h2><span class=\"en\">${items.length}</span></div><div class=\"lists\">${items.map(linkBlock).join('')}</div></section>`).join('')}</div>`\n"
+    ],
+    [
+      " <div class=\"foreword\"><div><p>${clean(H[1][2])}</p>${archiveDates()}</div><a class=\"quiet\" href=\"#contents\">Archive index ↗</a></div>\n",
+      " <div class=\"foreword\"><div><p>${clean(H[1][2])}</p>${archiveDates()}</div><a class=\"quiet\" href=\"#contents\">Archive Index ↗</a></div>\n"
+    ],
+    [
+      " m.innerHTML=`<div class=\"wrap\">${headline('Features','Features')}<div class=\"tabs\">${['All','Person','Collaboration','Work','Stage','Interview','Live Events','Social media'].map(t=>`<a href=\"#journal?type=${encodeURIComponent(t)}\" class=\"${group===t?'on':''}\">${showCategory(t,'journal')}</a>`).join('')}<a href=\"#contents\">Archive index ↗</a></div>\n",
+      " m.innerHTML=`<div class=\"wrap\">${headline('Features','Features')}<div class=\"tabs\">${['All','Person','Collaboration','Work','Stage','Interview','Live Events','Social media'].map(t=>`<a href=\"#journal?type=${encodeURIComponent(t)}\" class=\"${group===t?'on':''}\">${showCategory(t,'journal')}</a>`).join('')}<a href=\"#contents\">Archive Index ↗</a></div>\n"
+    ],
+    [
+      "const libraryTabs=(which)=>`<div class=\"tabs primaryTabs\">${[['library','Interviews'],['records','Source library'],['videos','Videos'],['captions','Captions and speakers']].map(([k,t])=>`<a class=\"${which===k?'on':''}\" href=\"#${k}\">${k==='videos'?filmicon:''}${t}</a>`).join('')}</div>`;\n",
+      "const libraryTabs=(which)=>`<div class=\"tabs primaryTabs\">${[['library','Interviews'],['records','Source library'],['videos','Videos'],['captions','Captions & Speakers']].map(([k,t])=>`<a class=\"${which===k?'on':''}\" href=\"#${k}\">${k==='videos'?filmicon:''}${t}</a>`).join('')}</div>`;\n"
+    ],
+    [
+      " const tag=rec?'Catalog date':time&&x.interviewDate&&x.interviewDate===d?'Interview or event':'Published';\n",
+      " const tag=rec?'Recorded / published':time&&x.interviewDate&&x.interviewDate===d?'Recorded':'Published';\n"
+    ],
+    [
+      " const heading=time?'Timeline':rec?'Source library':'Interviews';\n",
+      " const heading=time?'Timeline':rec?label('library'):'Interviews';\n"
+    ],
+    [
+      " m.innerHTML=`<div class=\"wrap\">${headline(heading,time?'Timeline':rec?'Source library':'Interviews')}\n",
+      " m.innerHTML=`<div class=\"wrap\">${headline(clean(heading))}\n"
+    ],
+    [
+      " ${shortcuts()}<div id=\"blurb\"></div><div class=\"vmenu\"><label class=\"vopt\"><input id=\"withVid\" type=\"checkbox\" ${params.get('video')==='1'?'checked':''}>Only entries with video thumbnails</label><a class=\"quiet\" href=\"${rec?'#read/audio-1':time?'#library':'#records'}\">${rec?'Audio index':time?'Browse interviews':'All 397 sources'}</a></div>${outputArea}</div>`;\n",
+      " ${shortcuts()}<div id=\"blurb\"></div><div class=\"vmenu\"><label class=\"vopt\"><input id=\"withVid\" type=\"checkbox\" ${params.get('video')==='1'?'checked':''}>Only entries with video</label><a class=\"quiet\" href=\"${rec?'#read/audio-1':time?'#library':'#records'}\">${rec?'Audio index':time?'Browse interviews':'All 397 sources'}</a></div>${outputArea}</div>`;\n"
+    ],
+    [
+      " $('#blurb').innerHTML=sub?intro(sub):'';\n $('#counts').textContent=results.length+(rec?(results.length===1?' source':' sources'):(results.length===1?' interview entry':' interview entries'))+' · '+results.filter(x=>x.vk).length+' with video thumbnails';\n",
+      " const key=rec?'library':who?sub:'';\n m.querySelector('h1').textContent=key?label(key):heading;\n $('#blurb').innerHTML=key?intro(key):'';\n $('#counts').textContent=results.length+(rec?(results.length===1?' source':' sources'):(results.length===1?' interview entry':' interview entries'))+' · '+results.filter(x=>x.vk).length+' with video';\n"
+    ],
+    [
+      " const v=V[x.vk],dest=targetOf(x),codes=[...new Set([...(x.fields['Speaker index']||'').split('、').filter(Boolean),...(extraCaptionIds.get(x.rid)||[])])];\n",
+      " const v=V[x.vk],dest=targetOf(x),codes=captionGroups.get(x.rid)||[];\n"
+    ],
+    [
+      " ${v?outside(watchLabel(v,x),v.url):''}${!v||(!x.oldMoved&&v.url!==x.page)?outside(v?extraLabel(x.page):'Original source',x.page):''}${x.more?outside('Catalog source',x.more):''}</div>\n <dl>${Object.entries(x.fields).filter(([k])=>k!=='Speaker index').map(([k,t])=>`<dt>${k}</dt><dd>${clean(t)}</dd>`).join('')}</dl>\n ${codes.length?`<h2>Captions and speakers</h2><div class=\"tabs\">${codes.map((c,i)=>`<a href=\"#captions?id=${encodeURIComponent(c)}\">Timecodes${codes.length>1?' · Version '+(i+1):''}</a>`).join('')}</div>`:''}\n",
+      " ${v?outside(watchLabel(v,x),v.url):''}${!v||(!x.oldMoved&&v.url!==x.page)?outside(v?extraLabel(x.page):'Original source',x.page):''}${x.more?outside('Additional source',x.more):''}</div>\n <dl>${Object.entries(x.fields).map(([k,t])=>`<dt>${k}</dt><dd>${clean(t)}</dd>`).join('')}</dl>\n ${codes.length?`<h2>Captions & Speakers</h2><div class=\"tabs\">${codes.map(c=>'<a href=\"#captions?id='+encodeURIComponent(c.id)+'\">'+clean(c.linkLabel)+'</a>').join('')}</div>`:''}\n"
+    ],
+    [
+      " m.innerHTML=`<div class=\"wrap\">${headline('Search','Find a passage')}${intro('search')}\n <div class=\"filters\">${searchbar()}${pickWho()}${selectBox('scope','All content',[['text','Articles and features'],['profiles','Profiles'],['cards','Interviews and sources'],['index','Source index']])}<button id=\"clear\" class=\"quiet\">Reset</button></div>\n",
+      " m.innerHTML=`<div class=\"wrap\">${headline(clean(label('search')))}${intro('search')}\n <div class=\"filters\">${searchbar()}${pickWho()}${selectBox('scope','All content',[['text','Articles and features'],['profiles','Profiles'],['cards','Interviews and sources'],['index','Guides & link indexes']])}<button id=\"clear\" class=\"quiet\">Reset</button></div>\n"
+    ],
+    [
+      "const statuses={human:'Confirmed by a reviewer · Amy',likely:'Likely',possible:'Possible',mixed:'Multiple speakers',pending:'Unconfirmed'};\n",
+      "const statuses={human:'Verified · Amy',likely:'Likely',possible:'Possible',mixed:'Multiple speakers',pending:'Unconfirmed'};\n"
+    ],
+    [
+      " return `<article class=\"cueBlock\"><div class=\"dim\">${c.kind==='caption'?'Captions':'Transcript'} · ${spanCount} ${spanCount===1?'segment':'segments'}${c.version?' · '+clean(c.version):''}</div><h3>${clean(c.name)}</h3>\n",
+      " return `<article class=\"cueBlock\" id=\"cue-${c.ordinal}\"><div class=\"dim\">${c.kind==='caption'?'Captions':'Transcript'} · ${spanCount} ${spanCount===1?'segment':'segments'}${c.version?' · '+clean(c.version):''}</div><h3>${clean(c.name)}</h3>\n"
+    ],
+    [
+      " <div class=\"tabs\">${url?outside('Original source',url):''}${target?`<a href=\"${target}\">Read passage</a>`:''}${x?`<a href=\"#item/${x.rid}\">View entry</a>`:''}</div>\n",
+      " <div class=\"tabs\">${url?outside('Original source',url):''}${target?`<a href=\"${target}\">Read passage</a>`:''}${x?`<a href=\"#item/${x.rid}\">View entry</a>`:''}</div>\n ${c.sourceNote?'<p class=\"dim source-note\">'+clean(c.sourceNote)+'</p>':''}\n"
+    ],
+    [
+      " document.title='Captions and speakers · A&J Archive';\n m.innerHTML=`<div class=\"wrap\">${headline('Captions and speakers','Captions') }${libraryTabs(route)}${intro('captions')}\n",
+      " document.title='Captions & Speakers · A&J Archive';\n m.innerHTML=`<div class=\"wrap\">${headline(clean(label('captions'))) }${libraryTabs(route)}${intro('captions')}\n"
+    ],
+    [
+      " <p class=\"dim intro\">The person filter groups related sources. Only entries marked “Confirmed by a reviewer” identify a verified speaker. Other timecodes help locate passages and may include several voices.</p>${outputArea}</div>`;\n",
+      " <p class=\"dim intro\">The person filter groups related sources. “Verified · Amy” marks passages confirmed to be in Amy’s voice. Other timecodes help locate passages and may include several voices.</p>${outputArea}</div>`;\n"
+    ],
+    [
+      " <p>${clean(H[1][2])}</p><p>${clean(H[13][0])}. The archive includes spoilers. <a href=\"/en/translation/\">How the English edition was prepared</a>. Some entries draw on public captions and automatic transcripts. Recording and publication dates are listed separately.</p>\n <div class=\"tabs\"><a href=\"#contents\">Archive index</a><a href=\"#notes\">Source notes</a><a href=\"#captions\">Captions and speakers</a></div>\n",
+      " <p>${clean(H[1][2])}</p><p>${clean(H[13][0])}. The archive includes spoilers. This English edition was translated from the Chinese archive and reviewed with AI assistance. For direct quotations, check the original interview. Some summaries draw on captions or automatic transcripts. Unless a passage is marked as verified, the wording and speaker may be uncertain. Recording and publication dates are listed separately.</p>\n <div class=\"tabs\"><a href=\"#contents\">Archive Index</a><a href=\"#notes\">Source notes</a><a href=\"#captions\">Captions & Speakers</a></div>\n"
+    ]
+  ],
+  "shared": [
+    [
+      "   const cells=el.querySelectorAll('th,td'),pairs=right.querySelectorAll('th,td');\n",
+      "   const selector=a.p==='asr-redson'?'th:nth-child(-n+2),td:nth-child(-n+2)':'th,td';\n   const cells=el.querySelectorAll(selector),pairs=right.querySelectorAll(selector);\n"
+    ],
+    [
+      "   for(let i=0;i<Math.min(aa.length,bb.length);i++){\n    const clone=bb[i].cloneNode(true);clone.querySelectorAll('ol,ul').forEach(t=>t.remove());\n",
+      "   for(let i=0;i<aa.length;i++){\n    const match=aa[i].id?alts.get(aa[i].id):bb[i];\n    if(!match||match.tagName!=='LI'||(!aa[i].id&&match.id))continue;\n    const clone=match.cloneNode(true);clone.querySelectorAll('ol,ul').forEach(t=>t.remove());\n"
+    ],
+    [
+      "   const notes=Object.entries(twin.fields).filter(([q])=>!['归属索引','Speaker index'].includes(q));\n   document.querySelectorAll('dl dd').forEach((dd,i)=>{if(!notes[i])return;const [k,b]=notes[i];if(b!==dd.textContent)dd.insertAdjacentHTML('beforeend','<div class=\"altText\" lang=\"'+(EN?'zh-CN':'en')+'\"><strong>'+clean(k)+'</strong> · '+clean(b)+'</div>')})\n",
+      "   const fieldPairs={\"类型\": \"Format\", \"片长与字幕\": \"Runtime & captions\", \"日期依据\": \"Date notes\", \"日期核查\": \"Date notes\", \"分类依据\": \"Topics\", \"资料库日期说明\": \"Catalog date\", \"资料库日期\": \"Catalog date\", \"资料库导读\": \"Catalog overview\", \"采访与撰文\": \"Interviewer and writer\", \"作品\": \"Films\", \"整理依据\": \"Source note\"};\n   const linked=new Set();\n   document.querySelectorAll('dl dd').forEach(dd=>{\n    const name=dd.previousElementSibling.textContent;\n    for(const [k,b] of Object.entries(twin.fields)){\n     if(linked.has(k)||(EN?fieldPairs[k]!==name:fieldPairs[name]!==k))continue;\n     linked.add(k);\n     if(b!==dd.textContent)dd.insertAdjacentHTML('beforeend','<div class=\"altText\" lang=\"'+(EN?'zh-CN':'en')+'\"><strong>'+clean(k)+'</strong> · '+clean(b)+'</div>')\n    }\n   })\n"
+    ],
+    [
+      " }else if(kind==='read'&&A[slug]&&names[A[slug].p]){\n  const body=source.querySelector('article.prose');\n",
+      " }else if(kind==='read'&&A[slug]){\n  const body=source.querySelector('article.prose, .prose>article');\n"
+    ],
+    [
+      "const extraCaptionIds=new Map(),altCaptionIndex=new Map();\n",
+      "const captionGroups=new Map(),altCaptionIndex=new Map();\n"
+    ],
+    [
+      "function setupCaptions(){\n",
+      "function setupCaptions(){\n captionGroups.clear();altCaptionIndex.clear();\n"
+    ],
+    [
+      "  const ids=extraCaptionIds.get(c.rid)||[];ids.push(c.id);extraCaptionIds.set(c.rid,ids)\n",
+      "  const group=captionGroups.get(c.rid)||[];group.push(c);captionGroups.set(c.rid,group)\n"
+    ],
+    [
+      "   const fields=[v.id,v.platform,v.title,ALT.videos[v.id]?.title,v.channel];\n",
+      "   const fields=[v.id,v.platform,v.title,v.searchTerms,ALT.videos[v.id]?.title,v.channel];\n"
+    ],
+    [
+      " const notes=x.fields?.[ui('片长与字幕','Running time and captions')]||'';\n",
+      " const notes=x.fields?.[ui('片长与字幕','Runtime & captions')]||'';\n"
+    ],
+    [
+      " let h=location.hash.slice(1);\n",
+      " let h=location.hash.slice(1);\n // Static item links work without JS. When the reader is active, select\n // the same source using its existing stable URL.\n if(base==='captions' && /^cue-\\d+$/.test(h)){\n  const source=D.cap[Number(h.slice(4))-1];\n  if(source)return 'captions?id='+encodeURIComponent(source.id)\n }\n"
+    ]
+  ]
+}
