@@ -51,10 +51,17 @@ function linksIn(root){
  if(root.matches?.('a[href^="#"]'))rewrite(root);
  root.querySelectorAll?.('a[href^="#"]').forEach(rewrite)
 }
-function showAllText(key,v){
- if(key==='people'&&names[v]&&!params.get('t')&&!params.get('q')){
+function syncContinuousReading(v){
+ const existing=m.querySelector('[data-continuous]');
+ const all=ui('全部章节','All sections');
+ if(params.get('t')===all)remember('t','');
+ if(params.get('t')||(params.get('q')||'').trim()){
+  existing?.remove();
+  return
+ }
+ if(!existing&&names[v]){
   const articles=D.art.filter(a=>a.p===v);
-  m.insertAdjacentHTML('beforeend','<div class="wrap"><details class="archive-text"><summary>'+ui('展开全文，连续阅读','Read all sections on one page')+'</summary>'+articles.map(a=>'<article class="prose"><h2><a href="'+jump(a.slug)+'">'+a.n+'. '+clean(a.title)+'</a></h2>'+a.html+'</article>').join('')+'</details></div>')
+  m.insertAdjacentHTML('beforeend','<div class="wrap" data-continuous><details class="archive-text"><summary>'+ui('展开全文，连续阅读','Read all sections on one page')+'</summary>'+articles.map(a=>'<article class="prose"><h2><a href="'+jump(a.slug)+'">'+a.n+'. '+clean(a.title)+'</a></h2>'+a.html+'</article>').join('')+'</details></div>')
  }
 }
 const primary='https://amy.19761205.best';
@@ -90,7 +97,6 @@ function updatePage(key,v){
   if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.append(robots)}
   robots.content='noindex,follow'
  }else if(robots&&robots.content==='noindex,follow')robots.remove();
- showAllText(key,v);
  for(const p of m.querySelectorAll('.lists .listing p'))if(p.textContent.trimStart().startsWith('《'))p.classList.add('hang-title');
  linksIn(document);
  for(const a of document.querySelectorAll('nav a')){

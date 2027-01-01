@@ -1,6 +1,7 @@
  const target=$('#hits');let serial=0;
  const filter=()=>{
  const needle=keys($('#term').value), token=++serial;
+ syncContinuousReading(k);
  const pending=needle.length&&bodies(list);
  if(pending){
   target.setAttribute('aria-busy','true');

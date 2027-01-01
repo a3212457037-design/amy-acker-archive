@@ -41,9 +41,9 @@
 - [AI / LLM 阅读索引（llms.txt）](https://amy.19761205.best/llms.txt)
 
 
-## R3 源码与本地构建
+## R4 源码与本地构建
 
-本仓库以 `orig/` 中的双语静态导出为输入，包含阅读器、页面生成脚本、Cloudflare Pages 路由、图标和回归测试。R3 对应 2027 年 1 月 1 日发布的版本。仓库不含站主电脑上的上游生成器、原始媒体库和站长验证文件。
+本仓库以 `orig/` 中的双语静态导出为输入，包含阅读器、页面生成脚本、Cloudflare Pages 路由、图标和回归测试。R4 对应 2027 年 1 月 1 日发布的版本。仓库不含站主电脑上的上游生成器、原始媒体库和站长验证文件。
 
 在干净的工作副本中使用 Python 3.12 和 Node.js 24，先创建并激活 Python 虚拟环境，再运行以下命令。
 
@@ -53,6 +53,13 @@ python -m playwright install chromium
 python recover.py
 ```
 
-已有 Chromium 时可以用环境变量 `CHROME_PATH` 指向可执行文件。构建会生成 `site/`、`snap/` 和 `batches/`，并在本地运行验收。可运行 `python delta.py` 将结果与 R3 的 2,266 个构建文件对比。
+已有 Chromium 时可以用环境变量 `CHROME_PATH` 指向可执行文件。构建会生成 `site/`、`snap/` 和 `batches/`，并在本地运行验收。可运行 `python delta.py` 将结果与 R4 的 2,266 个构建文件对比。
 
 发布时需把 `site/` 中的更新合并到完整的站点目录，并保留原站的图片、基础样式和旧资源。详细步骤见 [构建与发布说明](HOWTO.md)。推送本仓库不会自动发布到 Cloudflare Pages。
+
+
+### R4 回归检查
+
+首次打开页面缺少访谈数据时，阅读器会自动重试一次，仍未成功时保留原文，并提供手动重试。人物页清除搜索或恢复全部章节后会重新显示连续阅读。搜索页加载期间重复按 Ctrl+K 或 Cmd+K 不会提前聚焦。
+
+`python r4_tests.py` 在构建后的本地页面模拟这些情况。脚本不向生产环境发送测试请求。全量构建 `python recover.py` 包含这些检查。

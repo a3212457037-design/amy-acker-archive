@@ -32,7 +32,9 @@ swap("history.replaceState(null,'','#'+route+(params.size?'?'+params:''))","hist
 r,n=re.subn(r' let hash=location.hash.slice\(1\);.*? const \[path,',""" let hash=stateFromUrl();
  const [path,""",r,flags=re.S);assert n==2
 r,n=re.subn(r";if\(!location.hash&&document.querySelector\('meta.*?\.content\n",";updatePage(key,v)\n",r);assert n==2
-swap("else location.hash='find'","else follow(destination('find'))")
+swap("if(route==='find')$('#q').focus();else location.hash='find'",
+     "if(route!=='find')follow(destination('find'));else if(!m.hasAttribute('aria-busy'))(m.querySelector('#q')||m.querySelector('#load-error button'))?.focus()")
+swap("remember('t',b.dataset.topic);people(active);", "remember('t',b.dataset.topic===ui('全部章节','All sections')?'':b.dataset.topic);people(active);")
 swap("function render(){","function renderNow(){")
 swap("function find(){","function find(){let searchTicket=0;")
 swap("function paint(){\n const query=", "function paint(){\n searchTicket++;const query=")
@@ -59,7 +61,10 @@ swap('render(history.state)','adoptStaticText();render(history.state)')
 swap("return '<img class=", """return '<img '+(k==='amy'||k==='james'?'':'loading="lazy" decoding="async" ')+'class=""")
 # One language-specific implementation per page. Language changes use a new document.
 en,zh=r.split('\n}else{\n(()=>{\n"use strict";')
-readers={'en':asset('reader',en[en.index('(()=>{'):],'js'),'zh':asset('reader','(()=>{\n"use strict";'+zh.rstrip()[:-1],'js')}
+def reader(lang,body):
+ boot=Path('startup.js').read_text().replace('__CATALOG__',json.dumps(full)).replace('__LITE__',json.dumps(lite[lang]))
+ return asset('reader',boot.replace('__READER__',body),'js')
+readers={'en':reader('en',en[en.index('(()=>{'):]),'zh':reader('zh','(()=>{\n"use strict";'+zh.rstrip()[:-1])}
 css=asset('layout', '\n'.join(Path(n).read_text() for n in ['extra.css','media_r2.css','visual_r2.css']),'css')
 print(readers,css)
 from urllib.parse import urlsplit,parse_qsl,urlencode
