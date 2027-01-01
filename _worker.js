@@ -11,7 +11,7 @@ export default {
       request = new Request(url.href,request);
     }
     // Serve the same list to readers and crawlers, including before JS runs.
-    const limits = {"all-interviews":42,"chronology":42,"videos":21,"library":33,"captions":33,"interviews":37,"james-interviews":5,"timeline":37,"james-timeline":5,"interviews-angel":3,"interviews-poi":11,"interviews-other":23};
+    const limits = {"all-interviews":42,"chronology":42,"videos":21,"library":34,"captions":33,"interviews":37,"james-interviews":5,"timeline":37,"james-timeline":5,"interviews-angel":3,"interviews-poi":11,"interviews-other":23};
     const match = url.pathname.match(/^\/(en\/)?([a-z-]+)\/(?:page\/(\d+)\/?)?$/);
     if (match && Object.hasOwn(limits,match[2]) && (request.method === "GET" || request.method === "HEAD")) {
       const raw = match[3] || url.searchParams.get("page");

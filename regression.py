@@ -25,7 +25,7 @@ def run(page,pre):
   print(pre,'back',y,current,flush=True)
   assert abs(y-current)<3
  goto('/all-interviews/')
- assert page.locator('.card-index a').count()==499
+ assert page.locator('.card-index a').count()==500
  page.locator('#hits h3 a').last.evaluate("a=>a.scrollIntoView({block:'center'})")
  verify_back()
  assert page.locator('a#next').get_attribute('href')==pre+'/all-interviews/?page=2'

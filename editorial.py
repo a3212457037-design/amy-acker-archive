@@ -14,14 +14,14 @@ def edit(p):
    old[meta[k][1]]=d
    meta[k]=[t,d]
   if en:
-   listing('documents','Archive index','Browse profiles, interviews, features and sources. The profiles include 185 sections on Amy Acker and 109 on James Carpinello.')
+   listing('documents','Archive index','Browse profiles, interviews, features and sources. The profiles include 186 sections on Amy Acker and 109 on James Carpinello.')
    listing('search','Search the Archive','Search profiles, features, interviews and source indexes in English or Chinese. Separate keywords with spaces.')
-   listing('home',meta['home'][0],'Explore 440 interviews and related entries for Amy Acker and 53 for James Carpinello, with bilingual profiles, convention panels and behind-the-scenes stories.')
-   notes={'amy':'185 sections on Amy’s life and work, from her first stage roles to Fred, Illyria and Root.','james':'109 sections on James’s stage and screen work, interviews and producing career.','audio':'Browse recordings by date, with running times and links to the original interviews.'}
+   listing('home',meta['home'][0],'Explore 441 interviews and related entries for Amy Acker and 53 for James Carpinello, with bilingual profiles, convention panels and behind-the-scenes stories.')
+   notes={'amy':'186 sections on Amy’s life and work, from her first stage roles to Fred, Illyria and Root.','james':'109 sections on James’s stage and screen work, interviews and producing career.','audio':'Browse recordings by date, with running times and links to the original interviews.'}
   else:
-   listing('documents','档案目录','按人物、作品、访谈和来源查找资料。人物档案收录 Amy Acker 185 节、James Carpinello 109 节。')
+   listing('documents','档案目录','按人物、作品、访谈和来源查找资料。人物档案收录 Amy Acker 186 节、James Carpinello 109 节。')
    listing('search','搜索全档案','检索中英文人物章节、专题、访谈和来源索引。多个关键词请用空格分隔。')
-   notes={'amy':'共 185 节。从早期舞台到 Fred、Illyria 和 Root，读 Amy 谈表演与创作。','james':'共 109 节。沿着舞台、影视和幕后制作，读 James 的职业经历与访谈。','audio':'按录制日期查找音频和访谈，附时长、版本说明及原始来源。'}
+   notes={'amy':'共 186 节。从早期舞台到 Fred、Illyria 和 Root，读 Amy 谈表演与创作。','james':'共 109 节。沿着舞台、影视和幕后制作，读 James 的职业经历与访谈。','audio':'按录制日期查找音频和访谈，附时长、版本说明及原始来源。'}
   for k in ('documents','search'):
    intro[k][1:]=meta[k]
   data['indexNotes']=notes

@@ -48,12 +48,12 @@ def run(browser, pre):
                     assert int(page.locator('#counts').inner_text().split()[0])==144
                 elif path=='/all-interviews/':
                     page.fill('#q','Root')
-                    assert 0<int(page.locator('#counts').inner_text().split()[0])<493
+                    assert 0<int(page.locator('#counts').inner_text().split()[0])<494
                 else:
                     assert page.locator('#compare').count()==1
     block=''
     print(pre or 'zh','cold start, retry and static fallback OK',flush=True)
-    for who,total in [('amy',185),('james',109)]:
+    for who,total in [('amy',186),('james',109)]:
         base=host+pre+'/'+who+'/'
         def check_full():
             assert page.url==base,page.url

@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,re,html,hashlib,os,shutil
 from batch import make
-root=Path('orig');dest=Path('site')
+root=Path('snap/input');dest=Path('site')
 dest.mkdir(exist_ok=True)
 p=json.load(open('pack.json'))
 def asset(name,content,ext):

@@ -3,6 +3,7 @@
 HOWTO.md
 README.md
 _worker.js
+assignment_x.py
 audit.py
 batch.py
 build.py
@@ -18,6 +19,7 @@ filter-load.js
 finalcheck.py
 gen.py
 graph.py
+interview_test.py
 lazy.js
 lean.py
 livecheck.py

@@ -21,7 +21,7 @@ with sync_playwright() as pw:
    assert not any('data.' in x or '/text.' in x for x in req),req
    if path=='/amy/':
     page.fill('#term','Root');page.wait_for_function("!document.querySelector('#hits[aria-busy]')")
-    assert 0<page.locator('.chapter').count()<185
+    assert 0<page.locator('.chapter').count()<186
    if path=='/':
     page.locator('.vthumb').first.click()
     assert page.locator('dialog[open]').count()
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
   page.locator('nav a[href$="/all-interviews/"]').click()
   page.locator('#load-error button').click()
   page.wait_for_selector('#hits h3')
-  assert page.locator('.card-index a').count()==499 and not errs,errs
+  assert page.locator('.card-index a').count()==500 and not errs,errs
   for rid,v in BLURBS.items():
    page.goto(host+pre+'/item/'+str(rid)+'/')
    txt=v[bool(pre)]

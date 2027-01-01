@@ -8,15 +8,15 @@ def run(page,pre):
   page.wait_for_function("!!document.querySelector('header.menu-ready')&&!document.querySelector('main[aria-busy]')")
   assert not errs,errs[:2]
  go('/#people')
- assert page.locator('.archive-text .prose').count()==185
- page.fill('#term','Root');assert 0<page.locator('#hits .chapter').count()<185
+ assert page.locator('.archive-text .prose').count()==186
+ page.fill('#term','Root');assert 0<page.locator('#hits .chapter').count()<186
  go('/#people?profile=james')
  assert page.locator('.archive-text .prose').count()==109
  page.fill('#term','The Lost Boys');assert 0<page.locator('#hits .chapter').count()<109
- go('/#people?q=Root');assert 0<page.locator('#hits .chapter').count()<185
- go('/');assert page.locator('.recent-cover').count()==2
+ go('/#people?q=Root');assert 0<page.locator('#hits .chapter').count()<186
+ go('/');assert page.locator('.recent-cover').count()==3
  assert len(set(page.locator('.watchdesk img').evaluate_all('els=>els.map(i=>i.src)')))==8
- assert page.locator('.archive-dates time').evaluate_all('els=>els.map(i=>i.dateTime)')==['2026-12-20','2027-01-01']
+ assert page.locator('.archive-dates time').evaluate_all('els=>els.map(i=>i.dateTime)')==['2026-12-24','2027-01-01']
  page.click('button[data-choice="james"]')
  for sel in ['nav','footer']:assert page.locator(sel+' a[data-route="#people"]').get_attribute('href')==pre+'/james/'
  page.click('#menu-toggle');page.keyboard.press('Escape')
