@@ -7,7 +7,7 @@ shell=(root/'index.html').read_text()
 catalog=(root/re.search('src="/(assets/sections[.][^"]+)"',shell)[1]).read_text()
 for p in sorted(root.rglob('*')):
  if not p.is_file():continue
- rel='/'+str(p.relative_to(root))
+ rel='/'+p.relative_to(root).as_posix()
  if rel=='/favicon.ico':continue # binary handled by release packer
  files.append((rel,p))
 errors=[];site='https://amy.19761205.best'

@@ -16,11 +16,11 @@
 - [阅读首页](https://amy.19761205.best/)
 - [Amy Acker 人物经历、采访内容与漫展问答总结（186 节）](https://amy.19761205.best/amy/)
 - [James Carpinello 公开资料与采访内容总结（109 节）](https://amy.19761205.best/james/)
-- [值得点开看的 Amy 访谈精选](https://amy.19761205.best/watch-picks/)
+- [Amy 访谈精选](https://amy.19761205.best/watch-picks/)
 - [从演员到创作者](https://amy.19761205.best/feature-work/)
 - [Live with Lil 深度阅读](https://amy.19761205.best/lil-deep/)
 - [从早期经历读起](https://amy.19761205.best/topics/)
-- [10 月访谈补读汇总](https://amy.19761205.best/asr-update/)
+- [2026 年 10 月访谈补读](https://amy.19761205.best/asr-update/)
 
 ### 按作品与时间浏览采访
 
@@ -35,7 +35,7 @@
 ### 资料库与目录
 
 - [访谈与音频资料库（397 份载体）](https://amy.19761205.best/library/)
-- [字幕与说话人复核索引](https://amy.19761205.best/captions/)
+- [字幕与说话人索引](https://amy.19761205.best/captions/)
 - [全部目录（33 个入口）](https://amy.19761205.best/documents/)
 - [站内全文搜索](https://amy.19761205.best/search/)
 - [AI / LLM 阅读索引（llms.txt）](https://amy.19761205.best/llms.txt)
@@ -45,9 +45,9 @@
 
 [中文整理](https://amy.19761205.best/amy/186/) · [English notes](https://amy.19761205.best/en/amy/186/) · [原始出处与访谈信息](https://amy.19761205.best/item/499/)
 
-## R7 双语档案源码与本地构建
+## R8 双语档案源码与本地构建
 
-本仓库以 `orig/` 中的双语静态导出为输入，包含阅读器、页面生成脚本、Cloudflare Pages 路由、图标和回归测试。R7 对应 2027 年 1 月 1 日发布的版本。仓库不含站主电脑上的上游生成器、原始媒体库和站长验证文件。
+本仓库以 `orig/` 中的双语静态导出为输入，包含阅读器、页面生成脚本、R7 专访补丁（`assignment_x.py`）、R8 中文标题与文案清洗补丁（`copy_polish_r8.py`）、Cloudflare Pages 路由、图标和回归测试。R8 对应 2027 年 1 月 1 日发布的中文文案清洗版本。仓库不含站主电脑上的上游生成器、原始媒体库和站长验证文件。
 
 在干净的工作副本中使用 Python 3.12 和 Node.js 24，先创建并激活 Python 虚拟环境，再运行以下命令。
 

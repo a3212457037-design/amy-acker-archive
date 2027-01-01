@@ -20,7 +20,7 @@ def edit(p):
    notes={'amy':'186 sections on Amy’s life and work, from her first stage roles to Fred, Illyria and Root.','james':'109 sections on James’s stage and screen work, interviews and producing career.','audio':'Browse recordings by date, with running times and links to the original interviews.'}
   else:
    listing('documents','档案目录','按人物、作品、访谈和来源查找资料。人物档案收录 Amy Acker 186 节、James Carpinello 109 节。')
-   listing('search','搜索全档案','检索中英文人物章节、专题、访谈和来源索引。多个关键词请用空格分隔。')
+   listing('search','搜索全档案','检索中英文人物章节、专题、访谈与目录索引。多个关键词请用空格分隔。')
    notes={'amy':'共 186 节。从早期舞台到 Fred、Illyria 和 Root，读 Amy 谈表演与创作。','james':'共 109 节。沿着舞台、影视和幕后制作，读 James 的职业经历与访谈。','audio':'按录制日期查找音频和访谈，附时长、版本说明及原始来源。'}
   for k in ('documents','search'):
    intro[k][1:]=meta[k]

@@ -9,6 +9,7 @@ batch.py
 build.py
 catalog.js
 chunks.py
+copy_polish_r8.py
 delta.py
 deployed.json
 editorial.py

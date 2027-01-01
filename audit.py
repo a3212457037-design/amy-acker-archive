@@ -6,7 +6,7 @@ base=Path('site')
 files={};bad=collections.Counter();frags=collections.Counter()
 for f in base.rglob('index.html'):
  if 'page' in f.parts:continue
- s=f.read_text();path='/'+str(f.relative_to(base))[:-10]
+ s=f.read_text();path='/'+f.relative_to(base).as_posix()[:-10]
  files[path]=set()
  for raw in re.findall(r'<a [^>]*?href="([^"]+)"',s):
   url=urlsplit(unescape(raw))
