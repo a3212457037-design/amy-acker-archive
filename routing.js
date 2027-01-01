@@ -77,6 +77,9 @@ function syncMetadata(){
  const base=primary+prefix+path+suffix;
  if(info||plain)document.title=info?.[0]||srcTitle;
  if(suffix)document.title+=ui(' · 第 '+pg+' 页',' · Page '+pg);
+ const image=document.querySelector('meta[property="og:image"]');
+ const james=/^\/james(?:-|\/)/.test(path)||(/^\/item\//.test(path)&&D.cards[path.split('/')[2]]?.person==='James');
+ if(image)image.content=D.pics[james?'james':'amy'].replace('@root/',primary+'/');
  const canonical=document.querySelector('link[rel=canonical]');
  if(canonical)canonical.href=base;
  for(const a of document.querySelectorAll('link[hreflang]'))a.href=primary+(a.hreflang==='en'?'/en':'')+path+suffix;

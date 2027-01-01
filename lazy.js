@@ -55,7 +55,7 @@ function render(restore=null,paging=false){
   m.inert=true;
   if(box.open)box.close();
   route=next;params=new URLSearchParams(query);
-  const who=key==='people'?v:A[v]?.p;
+  const who=key==='people'?v:sectionOwner(A[v]?.p||'');
   if(Object.hasOwn(names,who))active=who;
   document.title=(key==='people'?person(v):A[v]?.title||D.routeInfo[thisPath()]?.[0]||"A&J Archive")+' · A&J Archive';
   syncMetadata();syncPerson();syncPosition()

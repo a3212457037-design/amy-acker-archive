@@ -1,4 +1,4 @@
-# A&J Archive 第四轮双语发布包 · 2027 年 1 月 1 日
+# A&J Archive 第五轮双语发布包 · 2027 年 1 月 1 日
 
 本包是基于站主原始静态导出的累计补丁，包含双语搜索、静态章节、目录和分页、阅读器、导航、首页、测试，以及 Cloudflare Pages 的 _worker.js。直接上传项目为 amy-acker-archive，生产分支 main。公开版 deployed.json 仅保存 2,266 个构建文件的校验值。完整的生产清单和回滚信息保存在站主的私有发布包中。
 
@@ -24,3 +24,9 @@
 R4 增加 startup.js 和 r4_tests.py。启动时先核对当前页面所需的数据脚本，再初始化搜索和路由。页面加载失败的回归用例包含中文、英文和轻量数据脚本分别失败一次或连续失败两次。公开版 deployed.json 保存本次构建的 2,266 项校验值，未包含历史资源、站长验证文件和媒体。
 
 私有灾备中的 public/ 是完整发布目录，含 397 张图片和 _worker.js。恢复时先核对包内清单。不要上传源码、私有清单或整个灾备包，也不要把 public/ 中的站长验证文件放进公开仓库。
+
+## 第五轮更新
+
+1. 运行 `python recover.py` 并确认全部测试通过。R5 对中文片名片段、人物筛选、James 导航和页面分享图片增加回归检查。保留 orig/ 为原始输入，阅读器修改位于 search_patch.py、build.py、routing.js 和 lazy.js。
+2. `python release.py` 读取 deployed.json 的版本及已核验清单。缺少源码或构建目录、文件哈希不一致、同名文件已存在时会停止。输出 Amy-Archive-R5-source-overlay.zip 包含 release-files.txt 列出的源码和 site/ 补丁。新增或删除源码时应同步更新 release-files.txt。新版本请先完成差异核对并更新 deployed.json，保留旧版本归档。
+3. 该 ZIP 只能用于源码和补丁交接。恢复完整网站应使用私有包内的 public/。完整包另有 RESTORE.md、SHA256SUMS、源码和完整清单。只向 Pages 上传 public/ 的内容。

@@ -4,19 +4,45 @@
 # Spaces bound English words. Han text stays searchable by substring.
 _SEARCH = r"""
 const searchBreak='\x1f';
-function fold(s){
- return String(s??'').normalize('NFKC').toLowerCase()
+function fold(s,aliases=true){
+ let text=String(s??'').normalize('NFKC').toLowerCase()
   .replace(/\b(?:p\.o\.i|poi|personofinterest)\b/g,'person of interest')
   .replace(/\bs\.h\.i\.e\.l\.d\b/g,'shield')
   .replace(/\bthegifted\b/g,'the gifted').replace(/\bagentsofshield\b/g,'agents of shield')
   .replace(/\bmuchadoaboutnothing\b/g,'much ado about nothing')
-  .replaceAll('疑犯追踪',' person of interest ').replaceAll('天赋异禀',' the gifted ')
+ if(aliases)text=text.replaceAll('疑犯追踪',' person of interest ').replaceAll('天赋异禀',' the gifted ')
   .replaceAll('神盾局特工',' agents of shield ').replaceAll('无事生非',' much ado about nothing ')
   .replaceAll('大提琴',' cello ').replaceAll('上海',' shanghai ')
-  .replace(/\p{Script=Han}+/gu,' $& ').replaceAll(searchBreak,' '+searchBreak+' ')
+ return text.replace(/\p{Script=Han}+/gu,' $& ').replaceAll(searchBreak,' '+searchBreak+' ')
   .replace(/[^\p{L}\p{M}\p{N}\x1f]+/gu,' ').trim()
 }
-function norm(s){return ' '+fold(s)+' '}
+function norm(s){
+ const canonical=fold(s);
+ // Keep the original Han text searchable without joining fields or aliases.
+ if(!/疑犯追踪|天赋异禀|神盾局特工|无事生非|大提琴|上海/.test(s))return ' '+canonical+' ';
+ return ' '+canonical+' '+searchBreak+' '+fold(s,false)+' '
+}
+function sectionOwner(key){
+ const target=D.routes[key]||'';
+ const person=new URLSearchParams(target.split('?')[1]||'').get('p');
+ if(person)return person;
+ if(/^(amy|james)(-|$)/.test(key))return key.split('-')[0];
+ if(target.startsWith('read/')&&!['topics','audio'].includes(key))return 'amy';
+ return ''
+}
+function rowOwner(el){
+ // A shared table links to the corresponding card. The topic lists link
+ // to individual chapters. Do not inherit links from nested list items.
+ const link=el.querySelector('a[href^="#item/"],a[href^="/item/"],a[href^="/en/item/"]');
+ const id=link?.getAttribute('href').match(/item\/(\d+)/)?.[1];
+ if(id!=null&&D.cards[id])return D.cards[id].person.toLowerCase();
+ for(const a of el.querySelectorAll('a[href]')){
+  if(a.closest('[id]')!==el)continue;
+  const match=a.getAttribute('href').match(/^(?:#(?:read|people)\/|\/(?:en\/)?)(amy|james)(?:-|\/|$)/);
+  if(match)return match[1]
+ }
+ return ''
+}
 const matches=(q,t)=>q.every(word=>t.includes(word));
 
 // Only known multi-word titles are phrases. Independent words still use AND.
@@ -33,7 +59,7 @@ for(const entry of [...PACK.zh.art,...PACK.zh.cards]){
 }
 const longestTitle=Math.max(...Array.from(phrases,s=>s.split(' ').length));
 function keys(s){
- const words=s.trim().split(/\s+/).map(fold).filter(Boolean),terms=[];
+ const words=s.trim().split(/\s+/).map(word=>fold(word)).filter(Boolean),terms=[];
  for(let i=0;i<words.length;){
   let end=Math.min(words.length,i+longestTitle);
   while(end>i+1&&!phrases.has(words.slice(i,end).join(' ')))end--;
@@ -102,4 +128,11 @@ def patch_search(r):
     swap("texts.push([el.id,text,norm(text)+' '+(paired.get(el.id)||'')])",
          """const field=el.matches('tr')?[...el.cells].map(c=>c.textContent).join(searchBreak):text;
    texts.push([el.id,text,norm(field)+searchBreak+(paired.get(el.id)||'')])""")
+    swap("if(names[a.p])active=a.p;", "active=sectionOwner(a.p)||active;")
+    swap("const who=a.p.startsWith('james')?'james':a.p==='audio'||a.p==='topics'?'': 'amy';", "const who=sectionOwner(a.p);")
+    swap("norm(field)+searchBreak+(paired.get(el.id)||'')])", "norm(field)+searchBreak+(paired.get(el.id)||''),['topics','audio'].includes(a.p)?rowOwner(el):''])")
+    swap("for(const row of r.texts){", """for(const row of r.texts){
+   if(p&&!r.who&&(row[3]!==p||!matches(q,row[2])))continue;""")
+    swap("const text=best?.[1]||''", "if(p&&!r.who&&!best)continue;\n  const text=best?.[1]||''")
+    swap("p&&k.startsWith(p==='james'?'amy':'james')", "p&&sectionOwner(k)&&sectionOwner(k)!==p")
     return r

@@ -101,8 +101,12 @@ def shell(s,pre):
  s=s.replace('</head>','<link rel="stylesheet" href="'+css+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"></head>')
  s=re.sub('data-root="[^"]+"','data-root="/"',s)
  return visual_shell(rewrite(fix(s,pre)),pre)
+james_items={f"/item/{x['rid']}/" for x in p['zh']['cards'] if x['person']=='James'}
+james_image=p['shared']['pics']['james'].replace('@root/',origin+'/')
 def store(page,s):
- if page.startswith(('/james/','/en/james/')):
+ local=page[3:] if page.startswith('/en/') else page
+ if local.startswith(('/james/','/james-')) or local in james_items:
+  s=re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+',lambda m:m[1]+james_image,s)
   s=re.sub(r'(<a [^>]*data-route="#people"[^>]*href="(?:/en)?/)amy/',r'\1james/',s)
  f=dest/page.lstrip('/')/'index.html';f.parent.mkdir(exist_ok=True,parents=True);f.write_text(s)
 def plain(s):return ' '.join(html.unescape(re.sub('<[^>]*>',' ',s)).split())
