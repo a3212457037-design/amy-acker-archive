@@ -44,7 +44,14 @@ function render(restore=null,paging=false){
   if(initialY&&!restore?.ajY)window.scrollTo(0,initialY);
   if(restore?.ajY!=null){
    for(const i of restore.open||[]){const el=m.querySelectorAll('details')[i];if(el)el.open=true}
-   requestAnimationFrame(()=>{if(id===generation)window.scrollTo(0,restore.ajY)})
+   requestAnimationFrame(()=>{
+    if(id!==generation)return;
+    window.scrollTo(0,restore.ajY);
+    for(const [key,x,y] of restore.ajTables||[]){
+     const box=document.getElementById(key);
+     if(box?.matches('.prose .scroll')&&m.contains(box))box.scrollTo(x,y)
+    }
+   })
   }else if(paging)$('#counts')?.scrollIntoView();
  }
  if(!loading){finish();return}
@@ -74,7 +81,9 @@ function render(restore=null,paging=false){
 }
 function savePosition(){
  const open=Array.from(m.querySelectorAll('details'),(el,i)=>el.open?i:-1).filter(i=>i>=0);
- history.replaceState({...history.state,ajY:scrollY,open},'')
+ // Recreated tables have independent scrollports, even at offset zero.
+ const ajTables=Array.from(m.querySelectorAll('.prose .scroll[id]'),box=>[box.id,box.scrollLeft,box.scrollTop]);
+ history.replaceState({...history.state,ajY:scrollY,open,ajTables},'')
 }
 function pagerMarkup(page,last){
  if(params.has('page')&&params.get('page')!==(page>1?String(page):'')){

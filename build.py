@@ -41,6 +41,16 @@ swap("function paint(){\n const query=", "function paint(){\n searchTicket++;con
 swap(" const result=[],isIdx=",Path('search-load.js').read_text()+" const result=[],isIdx=")
 swap("paginate(results,x=>card(x,time,rec))","paginate(results,x=>card(x,time,rec));cardIndex()")
 swap("if(document.getElementById('language'))syncPosition()","if(document.getElementById('language'))syncPosition();syncMetadata()")
+# Replace the same position-selection block in both original readers.
+start=r.index("  const y=document.querySelector('header').getBoundingClientRect().bottom+4;")
+end=r.index("\n }\n if(route==='home'",start)
+swap(r[start:end],"""  const line=readingLine();
+  if(line)copy.set('at',line.id);
+  else if(scrollY<=125)copy.delete('at')""")
+swap("function namesForSwitch(route,params){",Path('reading-position.js').read_text()+"function namesForSwitch(route,params){")
+swap("const span=timecode(a)+'–'+timecode(b);", """const precise=Math.floor(a)===Math.floor(b);
+  const stamp=t=>timecode(t)+(precise?(t%1).toFixed(2).slice(1):'');
+  const span=stamp(a)+'–'+stamp(b);""")
 swap(" if(route.startsWith('read/')){"," if(route.startsWith('read/')&&!document.querySelector('main[aria-busy]')){")
 swap("Number(params.get('page'))","parseInt(params.get('page'),10)")
 r,n=re.subn(r" [^\n]*?innerHTML=maxPage>1.*?\n if\(maxPage>1\).*", " $('.pager').innerHTML=pagerMarkup(pg,maxPage);",r);assert n==2

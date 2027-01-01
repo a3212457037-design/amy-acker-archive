@@ -145,6 +145,8 @@ pack.cjs
 paginate.py
 r4_tests.py
 r5_tests.py
+r6_tests.py
+reading-position.js
 recover.py
 regression.py
 release-files.txt

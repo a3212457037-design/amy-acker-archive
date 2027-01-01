@@ -1,4 +1,4 @@
-# A&J Archive 第五轮双语发布包 · 2027 年 1 月 1 日
+# A&J Archive 第六轮双语发布包（封板版） · 2027 年 1 月 1 日
 
 本包是基于站主原始静态导出的累计补丁，包含双语搜索、静态章节、目录和分页、阅读器、导航、首页、测试，以及 Cloudflare Pages 的 _worker.js。直接上传项目为 amy-acker-archive，生产分支 main。公开版 deployed.json 仅保存 2,266 个构建文件的校验值。完整的生产清单和回滚信息保存在站主的私有发布包中。
 
@@ -30,3 +30,9 @@ R4 增加 startup.js 和 r4_tests.py。启动时先核对当前页面所需的�
 1. 运行 `python recover.py` 并确认全部测试通过。R5 对中文片名片段、人物筛选、James 导航和页面分享图片增加回归检查。保留 orig/ 为原始输入，阅读器修改位于 search_patch.py、build.py、routing.js 和 lazy.js。
 2. `python release.py` 读取 deployed.json 的版本及已核验清单。缺少源码或构建目录、文件哈希不一致、同名文件已存在时会停止。输出 Amy-Archive-R5-source-overlay.zip 包含 release-files.txt 列出的源码和 site/ 补丁。新增或删除源码时应同步更新 release-files.txt。新版本请先完成差异核对并更新 deployed.json，保留旧版本归档。
 3. 该 ZIP 只能用于源码和补丁交接。恢复完整网站应使用私有包内的 public/。完整包另有 RESTORE.md、SHA256SUMS、源码和完整清单。只向 Pages 上传 public/ 的内容。
+
+## 第六轮封板
+
+R6 的 reading-position.js 选取可见条目，lazy.js 分别保存页面和表格的滚动值，build.py 为中英文阅读器生成同秒时间区间。recover.py 包含 r6_tests.py。主要用例覆盖 390 和 1280 像素视口、两个语言方向、长表格和多层列表、三段不足一秒的字幕。
+
+本次 `python release.py` 输出 Amy-Archive-R6-source-overlay.zip。完整恢复请用独立保管的 Amy-Archive-R6-Private-20270101.zip，按 RESTORE.md 核验后仅发布 public/ 的内容。回退可使用 R5 部署。封板后保留原提交和备份。
